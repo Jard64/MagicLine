@@ -1,6 +1,6 @@
-from modele_climatique import take_off_performance,dTOFL_dT,thermal_threshold,flex_capability,inoperable_days,flex_metrics,flex_impact_scores
-from modele_climatique import Aircraft,Aeroport
-from modele_climatique import MAGIC_LINE_QUAD,MAGIC_LINE_TWIN,MAGIC_LINE_UNIFIED
+from modele_climatique_simple import take_off_performance,thermal_threshold,flex_capability,inoperable_days,flex_metrics,flex_impact_scores
+from modele_climatique_simple import Aircraft,Aeroport
+from modele_climatique_simple import MAGIC_LINE_QUAD,MAGIC_LINE_TWIN,MAGIC_LINE_UNIFIED
 from extract_csv import filtrer,charger_donnees
 import pandas as pd
 import json
@@ -51,17 +51,15 @@ def create_avion(name_avion):
     objet_avion.beta = MAGIC_LINE[1]
     return objet_avion
 
-objet_aeroport = Aeroport.from_json("MAD")
-print(objet_aeroport)
+objet_aeroport = Aeroport.from_json("CDG")
 
 objet_avion = create_avion(NAME_AVION)
 
 df = charger_donnees()                                   
-cdg = filtrer(df, aeroports='MAD', scenarios='ssp585')
+cdg = filtrer(df, aeroports=objet_aeroport.code, scenarios='ssp585')
 temp_m = cdg["tasmax_C"]
 
-print(inoperable_days(T_max_celsius=temp_m,u=temp_m,v=temp_m,runway_length=3500,h=610,ac = objet_avion,mass=65000))
-print(flex_capability(mass=65000,T_celsius=temp_m.iloc[10000],h=610,headwind=3,runway_length=3500,ac=objet_avion))
+print(inoperable_days(temp_m,objet_aeroport,objet_avion,mass=7500))
 
 
 
