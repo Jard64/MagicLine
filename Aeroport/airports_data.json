@@ -11,27 +11,37 @@
             {
                 "nom": "09L/27R",
                 "longueur_m": 3776,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3776,
+                "toda_m": 3776
             },
             {
                 "nom": "08R/26L",
                 "longueur_m": 3048,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3047,
+                "toda_m": 3047
             },
             {
                 "nom": "08L/26R",
                 "longueur_m": 2743,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 2743,
+                "toda_m": 2743
             },
             {
                 "nom": "09R/27L",
                 "longueur_m": 2743,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 2743,
+                "toda_m": 2743
             },
             {
                 "nom": "10/28",
                 "longueur_m": 2743,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 2743,
+                "toda_m": 2743
             }
         ]
     },
@@ -47,12 +57,16 @@
             {
                 "nom": "12R/30L",
                 "longueur_m": 4447,
-                "cap_deg": 122
+                "cap_deg": 122,
+                "tora_m": 4315,
+                "toda_m": 4375
             },
             {
                 "nom": "12L/30R",
                 "longueur_m": 4351,
-                "cap_deg": 122
+                "cap_deg": 122,
+                "tora_m": 4050,
+                "toda_m": 4110
             }
         ]
     },
@@ -68,22 +82,30 @@
             {
                 "nom": "16L/34R",
                 "longueur_m": 3360,
-                "cap_deg": 150
+                "cap_deg": 150,
+                "tora_m": 3360,
+                "toda_m": 3360
             },
             {
                 "nom": "16R/34L",
                 "longueur_m": 3000,
-                "cap_deg": 150
+                "cap_deg": 150,
+                "tora_m": 3000,
+                "toda_m": 3000
             },
             {
                 "nom": "04/22",
                 "longueur_m": 2500,
-                "cap_deg": 35
+                "cap_deg": 35,
+                "tora_m": 2500,
+                "toda_m": 2500
             },
             {
                 "nom": "05/23",
                 "longueur_m": 2500,
-                "cap_deg": 42
+                "cap_deg": 42,
+                "tora_m": 2500,
+                "toda_m": 2500
             }
         ]
     },
@@ -99,37 +121,51 @@
             {
                 "nom": "18L/36R",
                 "longueur_m": 4085,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 4084,
+                "toda_m": 4084
             },
             {
                 "nom": "17C/35C",
                 "longueur_m": 4084,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 4084,
+                "toda_m": 4084
             },
             {
                 "nom": "17R/35L",
                 "longueur_m": 4084,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 4084,
+                "toda_m": 4084
             },
             {
                 "nom": "18R/36L",
                 "longueur_m": 4084,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 4084,
+                "toda_m": 4084
             },
             {
                 "nom": "13R/31L",
                 "longueur_m": 2835,
-                "cap_deg": 139
+                "cap_deg": 139,
+                "tora_m": 2834,
+                "toda_m": 2834
             },
             {
                 "nom": "13L/31R",
                 "longueur_m": 2743,
-                "cap_deg": 135
+                "cap_deg": 135,
+                "tora_m": 2552,
+                "toda_m": 2552
             },
             {
                 "nom": "17L/35R",
                 "longueur_m": 2591,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 2590,
+                "toda_m": 2590
             }
         ]
     },
@@ -145,27 +181,42 @@
             {
                 "nom": "17L/35R",
                 "longueur_m": 4000,
-                "cap_deg": 162
+                "cap_deg": 162,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "16L/34R",
                 "longueur_m": 3800,
-                "cap_deg": 162
+                "cap_deg": 162,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "16R/34L",
                 "longueur_m": 3800,
-                "cap_deg": 163
+                "cap_deg": 163,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "15/33",
                 "longueur_m": 3400,
-                "cap_deg": 150
+                "cap_deg": 150,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "17R/35L",
                 "longueur_m": 3400,
-                "cap_deg": 162
+                "cap_deg": 162,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             }
         ]
     },
@@ -181,42 +232,59 @@
             {
                 "nom": "10L/28R",
                 "longueur_m": 3962,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3962,
+                "toda_m": 3962
             },
             {
                 "nom": "09R/27L",
                 "longueur_m": 3432,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3432,
+                "toda_m": 3432
             },
             {
                 "nom": "09C/27C",
                 "longueur_m": 3427,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3427,
+                "toda_m": 3427
             },
             {
                 "nom": "10C/28C",
                 "longueur_m": 3292,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3291,
+                "toda_m": 3291
             },
             {
                 "nom": "04R/22L",
                 "longueur_m": 2461,
-                "cap_deg": 41
+                "cap_deg": 41,
+                "tora_m": 2461,
+                "toda_m": 2461
             },
             {
                 "nom": "04L/22R",
                 "longueur_m": 2286,
-                "cap_deg": 39
+                "cap_deg": 39,
+                "tora_m": 2286,
+                "toda_m": 2286,
+                "remarque_distances": "22R : atterrissage seulement, valeur du 04L"
             },
             {
                 "nom": "09L/27R",
                 "longueur_m": 2286,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 2286,
+                "toda_m": 2286
             },
             {
                 "nom": "10R/28L",
                 "longueur_m": 2286,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 2286,
+                "toda_m": 2286
             }
         ]
     },
@@ -232,12 +300,16 @@
             {
                 "nom": "09L/27R",
                 "longueur_m": 3901,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3882,
+                "toda_m": 3901
             },
             {
                 "nom": "09R/27L",
                 "longueur_m": 3658,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3658,
+                "toda_m": 3658
             }
         ]
     },
@@ -253,32 +325,45 @@
             {
                 "nom": "17L/35R",
                 "longueur_m": 4100,
-                "cap_deg": 179
+                "cap_deg": 179,
+                "tora_m": 4100,
+                "toda_m": 4100
             },
             {
                 "nom": "17R/35L",
                 "longueur_m": 4100,
-                "cap_deg": 179
+                "cap_deg": 179,
+                "tora_m": 4100,
+                "toda_m": 4100
             },
             {
                 "nom": "16L/34R",
                 "longueur_m": 3750,
-                "cap_deg": 179
+                "cap_deg": 179,
+                "tora_m": 3750,
+                "toda_m": 3750
             },
             {
                 "nom": "16R/34L",
                 "longueur_m": 3750,
-                "cap_deg": 179
+                "cap_deg": 179,
+                "tora_m": 3750,
+                "toda_m": 3750
             },
             {
                 "nom": "18/36",
                 "longueur_m": 3060,
-                "cap_deg": 179
+                "cap_deg": 179,
+                "tora_m": 3060,
+                "toda_m": 3060
             },
             {
                 "nom": "09/27",
                 "longueur_m": 2819,
-                "cap_deg": 89
+                "cap_deg": 89,
+                "tora_m": 2820,
+                "toda_m": 2820,
+                "remarque_distances": "09 réservé aux départs, 27 absent de AD 2.13 : valeur du 09"
             }
         ]
     },
@@ -294,27 +379,42 @@
             {
                 "nom": "02L/20R",
                 "longueur_m": 3800,
-                "cap_deg": 14
+                "cap_deg": 14,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "02R/20L",
                 "longueur_m": 3800,
-                "cap_deg": 14
+                "cap_deg": 14,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "01R/19L",
                 "longueur_m": 3600,
-                "cap_deg": 13
+                "cap_deg": 13,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "03/21",
                 "longueur_m": 3600,
-                "cap_deg": 14
+                "cap_deg": 14,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "01L/19R",
                 "longueur_m": 3400,
-                "cap_deg": 14
+                "cap_deg": 14,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             }
         ]
     },
@@ -330,32 +430,44 @@
             {
                 "nom": "16R/34L",
                 "longueur_m": 4877,
-                "cap_deg": 181
+                "cap_deg": 181,
+                "tora_m": 4876,
+                "toda_m": 4876
             },
             {
                 "nom": "07/25",
                 "longueur_m": 3658,
-                "cap_deg": 90
+                "cap_deg": 90,
+                "tora_m": 3657,
+                "toda_m": 3657
             },
             {
                 "nom": "08/26",
                 "longueur_m": 3658,
-                "cap_deg": 91
+                "cap_deg": 91,
+                "tora_m": 3657,
+                "toda_m": 3657
             },
             {
                 "nom": "16L/34R",
                 "longueur_m": 3658,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 3657,
+                "toda_m": 3657
             },
             {
                 "nom": "17L/35R",
                 "longueur_m": 3658,
-                "cap_deg": 181
+                "cap_deg": 181,
+                "tora_m": 3657,
+                "toda_m": 3657
             },
             {
                 "nom": "17R/35L",
                 "longueur_m": 3658,
-                "cap_deg": 181
+                "cap_deg": 181,
+                "tora_m": 3657,
+                "toda_m": 3657
             }
         ]
     },
@@ -371,22 +483,30 @@
             {
                 "nom": "11R/29L",
                 "longueur_m": 4430,
-                "cap_deg": 104
+                "cap_deg": 104,
+                "tora_m": 4110,
+                "toda_m": 4110
             },
             {
                 "nom": "11L/29R",
                 "longueur_m": 4400,
-                "cap_deg": 104
+                "cap_deg": 104,
+                "tora_m": 3670,
+                "toda_m": 3670
             },
             {
                 "nom": "10/28",
                 "longueur_m": 3813,
-                "cap_deg": 105
+                "cap_deg": 105,
+                "tora_m": 3813,
+                "toda_m": 3813
             },
             {
                 "nom": "09/27",
                 "longueur_m": 2816,
-                "cap_deg": 92
+                "cap_deg": 92,
+                "tora_m": 2816,
+                "toda_m": 2816
             }
         ]
     },
@@ -402,22 +522,30 @@
             {
                 "nom": "16L/34R",
                 "longueur_m": 4000,
-                "cap_deg": 145
+                "cap_deg": 145,
+                "tora_m": 4000,
+                "toda_m": 4300
             },
             {
                 "nom": "15L/33R",
                 "longueur_m": 3750,
-                "cap_deg": 144
+                "cap_deg": 144,
+                "tora_m": 3750,
+                "toda_m": 4050
             },
             {
                 "nom": "15R/33L",
                 "longueur_m": 3750,
-                "cap_deg": 144
+                "cap_deg": 144,
+                "tora_m": 3750,
+                "toda_m": 4050
             },
             {
                 "nom": "16R/34L",
                 "longueur_m": 3750,
-                "cap_deg": 145
+                "cap_deg": 145,
+                "tora_m": 3750,
+                "toda_m": 4050
             }
         ]
     },
@@ -433,22 +561,30 @@
             {
                 "nom": "07L/25R",
                 "longueur_m": 3930,
-                "cap_deg": 83
+                "cap_deg": 83,
+                "tora_m": 3685,
+                "toda_m": 3685
             },
             {
                 "nom": "07R/25L",
                 "longueur_m": 3382,
-                "cap_deg": 83
+                "cap_deg": 83,
+                "tora_m": 3381,
+                "toda_m": 3381
             },
             {
                 "nom": "06R/24L",
                 "longueur_m": 3310,
-                "cap_deg": 83
+                "cap_deg": 83,
+                "tora_m": 3134,
+                "toda_m": 3134
             },
             {
                 "nom": "06L/24R",
                 "longueur_m": 2721,
-                "cap_deg": 83
+                "cap_deg": 83,
+                "tora_m": 2720,
+                "toda_m": 2720
             }
         ]
     },
@@ -464,22 +600,32 @@
             {
                 "nom": "08L/26R",
                 "longueur_m": 4215,
-                "cap_deg": 85
+                "cap_deg": 85,
+                "tora_m": 4142,
+                "toda_m": 4202,
+                "remarque_distances": "pleine longueur réservée au très long-courrier (PPR) ; autres vols : TORA 3751 (08L) et 3737 (26R)"
             },
             {
                 "nom": "09R/27L",
                 "longueur_m": 4200,
-                "cap_deg": 85
+                "cap_deg": 85,
+                "tora_m": 4200,
+                "toda_m": 4260,
+                "remarque_distances": "pleine longueur réservée au très long-courrier (PPR) ; autres vols : TORA 3631 (09R) et 3874 (27L)"
             },
             {
                 "nom": "08R/26L",
                 "longueur_m": 2700,
-                "cap_deg": 85
+                "cap_deg": 85,
+                "tora_m": 2700,
+                "toda_m": 2760
             },
             {
                 "nom": "09L/27R",
                 "longueur_m": 2700,
-                "cap_deg": 85
+                "cap_deg": 85,
+                "tora_m": 2700,
+                "toda_m": 2760
             }
         ]
     },
@@ -495,17 +641,26 @@
             {
                 "nom": "01/19",
                 "longueur_m": 3800,
-                "cap_deg": 353
+                "cap_deg": 353,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "18L/36R",
                 "longueur_m": 3800,
-                "cap_deg": 173
+                "cap_deg": 173,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "18R/36L",
                 "longueur_m": 3200,
-                "cap_deg": 173
+                "cap_deg": 173,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             }
         ]
     },
@@ -521,17 +676,23 @@
             {
                 "nom": "02C/20C",
                 "longueur_m": 4000,
-                "cap_deg": 23
+                "cap_deg": 23,
+                "tora_m": 4000,
+                "toda_m": 4060
             },
             {
                 "nom": "02L/20R",
                 "longueur_m": 4000,
-                "cap_deg": 23
+                "cap_deg": 23,
+                "tora_m": 4000,
+                "toda_m": 4270
             },
             {
                 "nom": "02R/20L",
                 "longueur_m": 4000,
-                "cap_deg": 23
+                "cap_deg": 23,
+                "tora_m": 4000,
+                "toda_m": 4060
             }
         ]
     },
@@ -547,32 +708,50 @@
             {
                 "nom": "18R/36L",
                 "longueur_m": 3800,
-                "cap_deg": 183
+                "cap_deg": 183,
+                "tora_m": 3800,
+                "toda_m": 3860,
+                "remarque_distances": "18R non utilisable au décollage : valeur du 36L"
             },
             {
                 "nom": "09/27",
                 "longueur_m": 3453,
-                "cap_deg": 87
+                "cap_deg": 87,
+                "tora_m": 3434,
+                "toda_m": 3494,
+                "remarque_distances": "09 sans décollage pleine longueur : meilleure intersection N5"
             },
             {
                 "nom": "06/24",
                 "longueur_m": 3439,
-                "cap_deg": 58
+                "cap_deg": 58,
+                "tora_m": 3435,
+                "toda_m": 3495,
+                "remarque_distances": "24 sans décollage pleine longueur : meilleure intersection S7E"
             },
             {
                 "nom": "18L/36R",
                 "longueur_m": 3400,
-                "cap_deg": 183
+                "cap_deg": 183,
+                "tora_m": 3400,
+                "toda_m": 3460,
+                "remarque_distances": "36R non utilisable au décollage : valeur du 18L"
             },
             {
                 "nom": "18C/36C",
                 "longueur_m": 3300,
-                "cap_deg": 183
+                "cap_deg": 183,
+                "tora_m": 3271,
+                "toda_m": 3331,
+                "remarque_distances": "pas de décollage pleine longueur : meilleures intersections W1 (18C) et W10 (36C)"
             },
             {
                 "nom": "04/22",
                 "longueur_m": 2020,
-                "cap_deg": 41
+                "cap_deg": 41,
+                "tora_m": 1909,
+                "toda_m": 1969,
+                "remarque_distances": "pas de décollage pleine longueur : meilleures intersections G5 (04) et G1 (22)"
             }
         ]
     },
@@ -588,22 +767,34 @@
             {
                 "nom": "18R/36L",
                 "longueur_m": 4350,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 4179,
+                "toda_m": 4609,
+                "remarque_distances": "18R non utilisable au décollage : valeur du 36L"
             },
             {
                 "nom": "14R/32L",
                 "longueur_m": 3988,
-                "cap_deg": 142
+                "cap_deg": 142,
+                "tora_m": 3988,
+                "toda_m": 4210,
+                "remarque_distances": "32L non utilisable au décollage : valeur du 14R"
             },
             {
                 "nom": "14L/32R",
                 "longueur_m": 3500,
-                "cap_deg": 142
+                "cap_deg": 142,
+                "tora_m": 3500,
+                "toda_m": 3800,
+                "remarque_distances": "32R non utilisable au décollage : valeur du 14L"
             },
             {
                 "nom": "18L/36R",
                 "longueur_m": 3500,
-                "cap_deg": 180
+                "cap_deg": 180,
+                "tora_m": 3500,
+                "toda_m": 3800,
+                "remarque_distances": "18L non utilisable au décollage : valeur du 36R"
             }
         ]
     },
@@ -619,17 +810,26 @@
             {
                 "nom": "16L/34R",
                 "longueur_m": 3800,
-                "cap_deg": 153
+                "cap_deg": 153,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "16R/34L",
                 "longueur_m": 3600,
-                "cap_deg": 153
+                "cap_deg": 153,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             },
             {
                 "nom": "15/33",
                 "longueur_m": 3400,
-                "cap_deg": 153
+                "cap_deg": 153,
+                "tora_m": null,
+                "toda_m": null,
+                "remarque_distances": "AIP Chine non accessible publiquement"
             }
         ]
     },
@@ -645,17 +845,23 @@
             {
                 "nom": "14L/32R",
                 "longueur_m": 4124,
-                "cap_deg": 147
+                "cap_deg": 147,
+                "tora_m": 4019,
+                "toda_m": 4019
             },
             {
                 "nom": "14R/32L",
                 "longueur_m": 4050,
-                "cap_deg": 147
+                "cap_deg": 147,
+                "tora_m": 4000,
+                "toda_m": 4000
             },
             {
                 "nom": "15/33",
                 "longueur_m": 3960,
-                "cap_deg": 146
+                "cap_deg": 146,
+                "tora_m": 3960,
+                "toda_m": 3960
             }
         ]
     }
