@@ -31,6 +31,8 @@ dans extract_climate.py.
 import re
 from pathlib import Path
 
+import json
+ 
 import sys
 
 import pandas as pd
@@ -38,7 +40,7 @@ import pandas as pd
 # airports_data.py et les CSV sont dans MagicLine/CMIP/
 DOSSIER_CMIP = Path(__file__).resolve().parent.parent / 'CMIP'
 sys.path.insert(0, str(DOSSIER_CMIP))
-from airports_data import AIRPORTS
+
 
 DOSSIER_CSV = DOSSIER_CMIP / 'CSV'
 MOTIF = 'climat_aeroports_*.csv'
@@ -81,6 +83,8 @@ def charger_csv(chemin):
                                 errors='coerce')
 
     # Coordonnées et altitude de l'aéroport
+    with open("Aeroport/airports_data.json") as j:
+        AIRPORTS = json.load(j)
     infos = pd.DataFrame.from_dict(AIRPORTS, orient='index')[['lat', 'lon', 'altitude_m']]
     df = df.join(infos, on='aeroport')
 

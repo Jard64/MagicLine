@@ -113,11 +113,13 @@ class Aircraft:
     """Paramètres avion (5.5.1). Valeurs par défaut : Boeing 737-800, CFM56-7B24, volets 5°."""
 
     name: str = "B737-800"
+
     # Geometry and aerodynamics
     S: float = 124.6 # reference surface - m^2
     C_L_max: float = 2.10 # max lift coefficient in take-off configuration
     C_D0: float = 0.0780 # zero-lift drag coefficient
     K: float = 0.0366 # induced drag factor
+
     # Propulsion
     n_engines: int = 2
     F_to_base: float = 117000 # take-off thrust per engine - N
@@ -125,10 +127,12 @@ class Aircraft:
     T_flat: float = 15.0 # flat-rating limit, as ISA deviation - °C
     k_derate_to: float = 900 # take-off thrust derate rate - N/°C/engine
     k_derate_climb: float = 850 # climb thrust derate rate - N/°C/engine
+
     # Weights and runway
     OEW: float = 41400 # operating empty weight - kg
     MTOW: float = 79000 # maximum take-off weight - kg
     mu_r: float = 0.02 # rolling friction coefficient (dry runway)
+    
     # Magic Line coefficients (TOFL = alpha * F_TOL + beta)
     alpha: float = MAGIC_LINE_B738[0]
     beta: float = MAGIC_LINE_B738[1]
@@ -137,11 +141,51 @@ class Aircraft:
     def gamma_s2_min(self):
         return GAMMA_S2_MIN[self.n_engines]
 
+    @classmethod
+    def from_json(cls, name: str, **overrides: Any) -> Aircraft:
+        with open("Avions/aircraft_performance.json") as j:
+            data = json.load(j)["aircraft"][name]
+        aero = data["geometric_aerodynamic"]
+        prop = data["propulsion"]
+        ops = data["operational"]
+        n_engines=prop["number_of_engines"]["value"]
+        if n_engines == 4:
+            alpha = MAGIC_LINE_QUAD[0]
+            beta = MAGIC_LINE_QUAD[1]
+        elif n_engines == 2:
+            alpha = MAGIC_LINE_TWIN[0]
+            beta = MAGIC_LINE_TWIN[1]
+        else:
+            alpha = MAGIC_LINE_UNIFIED[0]
+            beta = MAGIC_LINE_UNIFIED[1]
+        return cls(
+            name=name,
+            S=aero["wing_reference_area"]["value"],
+            C_L_max=aero["CL_max"]["value"],
+            C_D0=aero["CD0"]["takeoff"],
+            K=aero["K"]["takeoff"],
+            n_engines=prop["number_of_engines"]["value"],
+            F_to_base=prop["F_TO_base"]["value"],
+            F_climb_base=prop["F_climb_base"]["value"],
+            T_flat=prop["T_flat"]["takeoff"]["isa_deviation"],
+            k_derate_to=prop["k_derate_TO"]["value"],
+            k_derate_climb=prop["k_derate_climb"]["value"],
+            OEW=ops["operating_empty_weight"]["value"],
+            MTOW=ops["max_takeoff_weight"]["value"],
+            mu_r=ops["rolling_friction_coefficient"]["value"],
+            alpha=alpha,
+            beta=beta
+        )
+
+
 @dataclass(frozen=False)
 class Piste:
     nom: str
     longueur_m: int
     cap_deg: int
+    tora_m: int
+    toda_m: int
+    remarque_distances: str = ""
 
 
 @dataclass(frozen=False)
@@ -183,7 +227,6 @@ B738_FLAPS_15 = replace(B738, name="B737-800 flaps 15", C_L_max=2.875, C_D0=0.09
 
 ###############################################################################
 ################## PARTIE B2 - Atmosphère ISA (5.5.2) #########################
-##################################### OK ######################################
 ###############################################################################
 
 def _check_altitude(h):
@@ -226,7 +269,6 @@ def density(h, T_kelvin, humidity_correction=True):
 
 ###############################################################################
 ################## PARTIE B3 - Poussée (5.4.3, 5.5.3) #########################
-##################################### OK ######################################
 ###############################################################################
 
 def altitude_correction_factor(h, method="none", T_kelvin=None):
@@ -279,7 +321,6 @@ def engine_thrust(ac: Aircraft, delta_T_isa, h=0.0, rating="takeoff", alt_correc
 
 ###############################################################################
 ################## PARTIE B4 - Physique du roulage (5.3.3) ####################
-##################################### OK ######################################
 ###############################################################################
 
 def drag_coefficient(ac: Aircraft, C_L):
@@ -315,7 +356,6 @@ def acceleration(ac: Aircraft, V, mass, rho, thrust_total, C_L):
 
 ###############################################################################
 ################## PARTIE B5 - Contrainte de 2e segment (5.3.4, 5.5.4) ########
-##################################### OK ######################################
 ###############################################################################
 
 def lift_to_drag(ac: Aircraft, C_L):
@@ -442,10 +482,6 @@ def take_off_performance(mass, T_celsius, h=0.0, ac: Aircraft = B738,
 
     tofl = tofl0
     V_LOF = lift_off_speed(ac, mass, rho, s2.C_L_TO)
-    # On décide de supprimer le vent
-    # # 5. Wind
-    # V_LOF = lift_off_speed(ac, mass, rho, s2.C_L_TO)
-    # tofl = tofl0 * wind_factor(V_LOF, headwind)
 
     regime = "S2-limited" if s2.status == "converged" else thrust_regime(ac, dT)
     return TakeOffResult(
@@ -483,7 +519,10 @@ def inoperable_days_piste(T_max_celsius, h, piste: Piste,
                     mass=75000, ac: Aircraft = B738, **kwargs):
     """Compte les jours inopérables d'une piste sur une série journalière."""
     count = 0
-    runway_length=piste.longueur_m
+    if piste.tora_m:
+        runway_length=piste.tora_m
+    else:
+        runway_length=piste.longueur_m
     with warnings.catch_warnings():
         warnings.simplefilter("ignore") # non-convergence = infeasible day, already counted
         for T in T_max_celsius:
@@ -492,17 +531,16 @@ def inoperable_days_piste(T_max_celsius, h, piste: Piste,
             count += is_inoperable(r, runway_length)
     return count
 
-def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=7500,**kwargs):
+def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=75000,**kwargs):
     pistes = ae.pistes
     s = 0
     h = ae.altitude_m
-    for piste in pistes:
-        s += inoperable_days_piste(T_max_celsius,h,piste,mass,ac,**kwargs)/len(pistes)
+    try:
+        piste_max = max(pistes, key=lambda piste: piste.tora_m) 
+    except TypeError:
+        piste_max = max(pistes, key=lambda piste: piste.longueur_m) 
+    s = inoperable_days_piste(T_max_celsius,h,piste_max,mass,ac,**kwargs)
     return s
-
-def is_operational_failure(inoperable_days_per_year):
-    """Défaillance opérationnelle : 365 jours inopérables / an (7.1.2)."""
-    return inoperable_days_per_year >= 365
 
 def flex_capability(mass, T_celsius, h, headwind, runway_length, ac: Aircraft = B738,
                     max_reduction=FLEX_MAX_REDUCTION, step=0.005, **kwargs):
@@ -530,14 +568,13 @@ def flex_metrics(capabilities_percent):
     capability (%)   = réduction moyenne quand le flex est possible
     effective (%)    = availability × capability / 100
     """
-    c = np.asarray(capabilities_percent, float) # - ? - 
+    c = np.asarray(capabilities_percent, float)
     available = c > 0
     availability = 100 * available.mean()
     capability = c[available].mean() if available.any() else 0.0
     return {"availability": availability, "capability": capability,
             "effective": availability * capability / 100,
             "flex_loss_days": int((~available).sum())}
-
 
 def flex_impact_scores(baseline, future, days_per_year=365):
     """Scores d'impact (7.2.4.2) entre deux périodes (dicts issus de flex_metrics).
@@ -552,12 +589,7 @@ def flex_impact_scores(baseline, future, days_per_year=365):
             "economic": days_lost + 0.5 * capability_loss}
 
 
-
-
 """
 Relire partie: 
-B8/B9: pourquoi pas de 3e régime ?
-A3/A4: utile ?
-A5: rien compris
 A6/A7: pertinent ?
 """
