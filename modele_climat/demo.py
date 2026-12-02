@@ -1,4 +1,5 @@
-from modele_climatique import take_off_performance,dTOFL_dT,thermal_threshold,flex_capability,inoperable_days,flex_metrics,flex_impact_scores, Aircraft
+from modele_climatique import take_off_performance,dTOFL_dT,thermal_threshold,flex_capability,inoperable_days,flex_metrics,flex_impact_scores
+from modele_climatique import Aircraft,Aeroport
 from modele_climatique import MAGIC_LINE_QUAD,MAGIC_LINE_TWIN,MAGIC_LINE_UNIFIED
 from extract_csv import filtrer,charger_donnees
 import pandas as pd
@@ -50,6 +51,8 @@ def create_avion(name_avion):
     objet_avion.beta = MAGIC_LINE[1]
     return objet_avion
 
+objet_aeroport = Aeroport.from_json("MAD")
+print(objet_aeroport)
 
 objet_avion = create_avion(NAME_AVION)
 

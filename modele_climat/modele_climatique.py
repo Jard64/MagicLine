@@ -1,3 +1,5 @@
+from __future__ import annotations
+from typing import Any
 r"""
 Modèle mathématique et physique complet de la thèse de Suzanne Salles (2025)
 "Vulnerability of aviation to climate change" -- méthode "Magic Line".
@@ -47,10 +49,11 @@ dans la pente de montée, W est le POIDS en N (m·g).
     réduction de poussée (≤ 25 %) telle que TOFL ≤ longueur de piste et S2 respecté.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, replace, field
+
 import math
 import warnings
-
+import json
 import numpy as np
 
 
@@ -133,6 +136,42 @@ class Aircraft:
     @property
     def gamma_s2_min(self):
         return GAMMA_S2_MIN[self.n_engines]
+
+@dataclass(frozen=False)
+class Piste:
+    nom: str
+    longueur_m: int
+    cap_deg: int
+
+
+@dataclass(frozen=False)
+class Aeroport:
+    code: str  # clé du dictionnaire, ex. "ATL"
+    rang: int
+    ville: str
+    pays: str
+    passagers_2025: int
+    lat: float
+    lon: float
+    altitude_m: int
+    pistes: list[Piste] = field(default_factory=list)
+
+    @classmethod
+    def from_json(cls, code: str) -> Aeroport:
+        with open("Aeroport/airports_data.json") as j:
+            data = json.load(j)[code]
+        return cls(
+            code=code,
+            rang=data["rang"],
+            ville=data["ville"],
+            pays=data["pays"],
+            passagers_2025=data["passagers_2025"],
+            lat=data["lat"],
+            lon=data["lon"],
+            altitude_m=data["altitude_m"],
+            pistes=[Piste(**p) for p in data.get("pistes", [])],
+        )
+
 
 
 B738 = Aircraft()
@@ -292,7 +331,7 @@ def ground_roll_exact(ac: Aircraft, mass, rho, thrust_total, C_L, V_LOF):
 
 
 def ground_roll_constant_accel(ac: Aircraft, mass, rho, thrust_total, C_L, V_LOF, frac=0.85):
-    """Approximation à accélération constante - (5.10), (5.13).
+    """Approximation de sg à accélération constante - (5.10), (5.13).
 
     s_g ≈ W V_LOF² / (2 g Γ W),  Γ = (T - D• - μ_r (W - L•)) / W  évalué à frac·V_LOF
     """
@@ -677,18 +716,25 @@ def is_inoperable(result: TakeOffResult, runway_length):
     return (not result.feasible) or result.TOFL > runway_length
 
 
-def inoperable_days(T_max_celsius, u, v, runway_length, h,
+def inoperable_days_piste(T_max_celsius, h, piste: Piste,
                     mass=75000, ac: Aircraft = B738, **kwargs):
     """Compte les jours inopérables d'une piste sur une série journalière."""
     count = 0
+    runway_length=piste.longueur_m
     with warnings.catch_warnings():
         warnings.simplefilter("ignore") # non-convergence = infeasible day, already counted
-        for T, uu, vv in zip(T_max_celsius, u, v):
+        for T, uu, vv in T_max_celsius:
             # hw, _ = wind_components(uu, vv, runway_heading)
             r = take_off_performance(mass, T, h, ac, **kwargs)
             count += is_inoperable(r, runway_length)
     return count
 
+def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=7500):
+    pistes = ae.pistes
+    s = 0
+    h = ae.altitude_m
+    for piste in pistes:
+        s += inoperable_days_piste(T_max_celsius,)
 
 def is_operational_failure(inoperable_days_per_year):
     """Défaillance opérationnelle : 365 jours inopérables / an (7.1.2)."""
