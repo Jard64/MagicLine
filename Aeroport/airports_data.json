@@ -1,0 +1,662 @@
+{
+    "ATL": {
+        "rang": 1,
+        "ville": "Atlanta",
+        "pays": "États-Unis",
+        "passagers_2025": 106302208,
+        "lat": 33.64,
+        "lon": -84.43,
+        "altitude_m": 313,
+        "pistes": [
+            {
+                "nom": "09L/27R",
+                "longueur_m": 3776,
+                "cap_deg": 90
+            },
+            {
+                "nom": "08R/26L",
+                "longueur_m": 3048,
+                "cap_deg": 90
+            },
+            {
+                "nom": "08L/26R",
+                "longueur_m": 2743,
+                "cap_deg": 90
+            },
+            {
+                "nom": "09R/27L",
+                "longueur_m": 2743,
+                "cap_deg": 90
+            },
+            {
+                "nom": "10/28",
+                "longueur_m": 2743,
+                "cap_deg": 90
+            }
+        ]
+    },
+    "DXB": {
+        "rang": 2,
+        "ville": "Dubaï",
+        "pays": "Émirats arabes unis",
+        "passagers_2025": 95192160,
+        "lat": 25.25,
+        "lon": 55.36,
+        "altitude_m": 19,
+        "pistes": [
+            {
+                "nom": "12R/30L",
+                "longueur_m": 4447,
+                "cap_deg": 122
+            },
+            {
+                "nom": "12L/30R",
+                "longueur_m": 4351,
+                "cap_deg": 122
+            }
+        ]
+    },
+    "HND": {
+        "rang": 3,
+        "ville": "Tokyo Haneda",
+        "pays": "Japon",
+        "passagers_2025": 91679814,
+        "lat": 35.55,
+        "lon": 139.78,
+        "altitude_m": 6,
+        "pistes": [
+            {
+                "nom": "16L/34R",
+                "longueur_m": 3360,
+                "cap_deg": 150
+            },
+            {
+                "nom": "16R/34L",
+                "longueur_m": 3000,
+                "cap_deg": 150
+            },
+            {
+                "nom": "04/22",
+                "longueur_m": 2500,
+                "cap_deg": 35
+            },
+            {
+                "nom": "05/23",
+                "longueur_m": 2500,
+                "cap_deg": 42
+            }
+        ]
+    },
+    "DFW": {
+        "rang": 4,
+        "ville": "Dallas/Fort Worth",
+        "pays": "États-Unis",
+        "passagers_2025": 85660127,
+        "lat": 32.9,
+        "lon": -97.04,
+        "altitude_m": 185,
+        "pistes": [
+            {
+                "nom": "18L/36R",
+                "longueur_m": 4085,
+                "cap_deg": 180
+            },
+            {
+                "nom": "17C/35C",
+                "longueur_m": 4084,
+                "cap_deg": 180
+            },
+            {
+                "nom": "17R/35L",
+                "longueur_m": 4084,
+                "cap_deg": 180
+            },
+            {
+                "nom": "18R/36L",
+                "longueur_m": 4084,
+                "cap_deg": 180
+            },
+            {
+                "nom": "13R/31L",
+                "longueur_m": 2835,
+                "cap_deg": 139
+            },
+            {
+                "nom": "13L/31R",
+                "longueur_m": 2743,
+                "cap_deg": 135
+            },
+            {
+                "nom": "17L/35R",
+                "longueur_m": 2591,
+                "cap_deg": 180
+            }
+        ]
+    },
+    "PVG": {
+        "rang": 5,
+        "ville": "Shanghai Pudong",
+        "pays": "Chine",
+        "passagers_2025": 84994548,
+        "lat": 31.14,
+        "lon": 121.81,
+        "altitude_m": 4,
+        "pistes": [
+            {
+                "nom": "17L/35R",
+                "longueur_m": 4000,
+                "cap_deg": 162
+            },
+            {
+                "nom": "16L/34R",
+                "longueur_m": 3800,
+                "cap_deg": 162
+            },
+            {
+                "nom": "16R/34L",
+                "longueur_m": 3800,
+                "cap_deg": 163
+            },
+            {
+                "nom": "15/33",
+                "longueur_m": 3400,
+                "cap_deg": 150
+            },
+            {
+                "nom": "17R/35L",
+                "longueur_m": 3400,
+                "cap_deg": 162
+            }
+        ]
+    },
+    "ORD": {
+        "rang": 6,
+        "ville": "Chicago O'Hare",
+        "pays": "États-Unis",
+        "passagers_2025": 84856018,
+        "lat": 41.98,
+        "lon": -87.9,
+        "altitude_m": 205,
+        "pistes": [
+            {
+                "nom": "10L/28R",
+                "longueur_m": 3962,
+                "cap_deg": 90
+            },
+            {
+                "nom": "09R/27L",
+                "longueur_m": 3432,
+                "cap_deg": 90
+            },
+            {
+                "nom": "09C/27C",
+                "longueur_m": 3427,
+                "cap_deg": 90
+            },
+            {
+                "nom": "10C/28C",
+                "longueur_m": 3292,
+                "cap_deg": 90
+            },
+            {
+                "nom": "04R/22L",
+                "longueur_m": 2461,
+                "cap_deg": 41
+            },
+            {
+                "nom": "04L/22R",
+                "longueur_m": 2286,
+                "cap_deg": 39
+            },
+            {
+                "nom": "09L/27R",
+                "longueur_m": 2286,
+                "cap_deg": 90
+            },
+            {
+                "nom": "10R/28L",
+                "longueur_m": 2286,
+                "cap_deg": 90
+            }
+        ]
+    },
+    "LHR": {
+        "rang": 7,
+        "ville": "Londres Heathrow",
+        "pays": "Royaume-Uni",
+        "passagers_2025": 84482126,
+        "lat": 51.47,
+        "lon": -0.45,
+        "altitude_m": 25,
+        "pistes": [
+            {
+                "nom": "09L/27R",
+                "longueur_m": 3901,
+                "cap_deg": 90
+            },
+            {
+                "nom": "09R/27L",
+                "longueur_m": 3658,
+                "cap_deg": 90
+            }
+        ]
+    },
+    "IST": {
+        "rang": 8,
+        "ville": "Istanbul",
+        "pays": "Turquie",
+        "passagers_2025": 84437710,
+        "lat": 41.26,
+        "lon": 28.74,
+        "altitude_m": 99,
+        "pistes": [
+            {
+                "nom": "17L/35R",
+                "longueur_m": 4100,
+                "cap_deg": 179
+            },
+            {
+                "nom": "17R/35L",
+                "longueur_m": 4100,
+                "cap_deg": 179
+            },
+            {
+                "nom": "16L/34R",
+                "longueur_m": 3750,
+                "cap_deg": 179
+            },
+            {
+                "nom": "16R/34L",
+                "longueur_m": 3750,
+                "cap_deg": 179
+            },
+            {
+                "nom": "18/36",
+                "longueur_m": 3060,
+                "cap_deg": 179
+            },
+            {
+                "nom": "09/27",
+                "longueur_m": 2819,
+                "cap_deg": 89
+            }
+        ]
+    },
+    "CAN": {
+        "rang": 9,
+        "ville": "Canton",
+        "pays": "Chine",
+        "passagers_2025": 83582952,
+        "lat": 23.39,
+        "lon": 113.3,
+        "altitude_m": 15,
+        "pistes": [
+            {
+                "nom": "02L/20R",
+                "longueur_m": 3800,
+                "cap_deg": 14
+            },
+            {
+                "nom": "02R/20L",
+                "longueur_m": 3800,
+                "cap_deg": 14
+            },
+            {
+                "nom": "01R/19L",
+                "longueur_m": 3600,
+                "cap_deg": 13
+            },
+            {
+                "nom": "03/21",
+                "longueur_m": 3600,
+                "cap_deg": 14
+            },
+            {
+                "nom": "01L/19R",
+                "longueur_m": 3400,
+                "cap_deg": 14
+            }
+        ]
+    },
+    "DEN": {
+        "rang": 10,
+        "ville": "Denver",
+        "pays": "États-Unis",
+        "passagers_2025": 82427962,
+        "lat": 39.86,
+        "lon": -104.67,
+        "altitude_m": 1656,
+        "pistes": [
+            {
+                "nom": "16R/34L",
+                "longueur_m": 4877,
+                "cap_deg": 181
+            },
+            {
+                "nom": "07/25",
+                "longueur_m": 3658,
+                "cap_deg": 90
+            },
+            {
+                "nom": "08/26",
+                "longueur_m": 3658,
+                "cap_deg": 91
+            },
+            {
+                "nom": "16L/34R",
+                "longueur_m": 3658,
+                "cap_deg": 180
+            },
+            {
+                "nom": "17L/35R",
+                "longueur_m": 3658,
+                "cap_deg": 181
+            },
+            {
+                "nom": "17R/35L",
+                "longueur_m": 3658,
+                "cap_deg": 181
+            }
+        ]
+    },
+    "DEL": {
+        "rang": 11,
+        "ville": "New Delhi",
+        "pays": "Inde",
+        "passagers_2025": 78148081,
+        "lat": 28.56,
+        "lon": 77.1,
+        "altitude_m": 237,
+        "pistes": [
+            {
+                "nom": "11R/29L",
+                "longueur_m": 4430,
+                "cap_deg": 104
+            },
+            {
+                "nom": "11L/29R",
+                "longueur_m": 4400,
+                "cap_deg": 104
+            },
+            {
+                "nom": "10/28",
+                "longueur_m": 3813,
+                "cap_deg": 105
+            },
+            {
+                "nom": "09/27",
+                "longueur_m": 2816,
+                "cap_deg": 92
+            }
+        ]
+    },
+    "ICN": {
+        "rang": 12,
+        "ville": "Séoul Incheon",
+        "pays": "Corée du Sud",
+        "passagers_2025": 74126912,
+        "lat": 37.46,
+        "lon": 126.44,
+        "altitude_m": 7,
+        "pistes": [
+            {
+                "nom": "16L/34R",
+                "longueur_m": 4000,
+                "cap_deg": 145
+            },
+            {
+                "nom": "15L/33R",
+                "longueur_m": 3750,
+                "cap_deg": 144
+            },
+            {
+                "nom": "15R/33L",
+                "longueur_m": 3750,
+                "cap_deg": 144
+            },
+            {
+                "nom": "16R/34L",
+                "longueur_m": 3750,
+                "cap_deg": 145
+            }
+        ]
+    },
+    "LAX": {
+        "rang": 13,
+        "ville": "Los Angeles",
+        "pays": "États-Unis",
+        "passagers_2025": 73709594,
+        "lat": 33.94,
+        "lon": -118.41,
+        "altitude_m": 39,
+        "pistes": [
+            {
+                "nom": "07L/25R",
+                "longueur_m": 3930,
+                "cap_deg": 83
+            },
+            {
+                "nom": "07R/25L",
+                "longueur_m": 3382,
+                "cap_deg": 83
+            },
+            {
+                "nom": "06R/24L",
+                "longueur_m": 3310,
+                "cap_deg": 83
+            },
+            {
+                "nom": "06L/24R",
+                "longueur_m": 2721,
+                "cap_deg": 83
+            }
+        ]
+    },
+    "CDG": {
+        "rang": 14,
+        "ville": "Paris-CDG",
+        "pays": "France",
+        "passagers_2025": 72029407,
+        "lat": 49.01,
+        "lon": 2.55,
+        "altitude_m": 119,
+        "pistes": [
+            {
+                "nom": "08L/26R",
+                "longueur_m": 4215,
+                "cap_deg": 85
+            },
+            {
+                "nom": "09R/27L",
+                "longueur_m": 4200,
+                "cap_deg": 85
+            },
+            {
+                "nom": "08R/26L",
+                "longueur_m": 2700,
+                "cap_deg": 85
+            },
+            {
+                "nom": "09L/27R",
+                "longueur_m": 2700,
+                "cap_deg": 85
+            }
+        ]
+    },
+    "PEK": {
+        "rang": 15,
+        "ville": "Pékin Capitale",
+        "pays": "Chine",
+        "passagers_2025": 70742712,
+        "lat": 40.08,
+        "lon": 116.58,
+        "altitude_m": 35,
+        "pistes": [
+            {
+                "nom": "01/19",
+                "longueur_m": 3800,
+                "cap_deg": 353
+            },
+            {
+                "nom": "18L/36R",
+                "longueur_m": 3800,
+                "cap_deg": 173
+            },
+            {
+                "nom": "18R/36L",
+                "longueur_m": 3200,
+                "cap_deg": 173
+            }
+        ]
+    },
+    "SIN": {
+        "rang": 16,
+        "ville": "Singapour Changi",
+        "pays": "Singapour",
+        "passagers_2025": 69982000,
+        "lat": 1.36,
+        "lon": 103.99,
+        "altitude_m": 7,
+        "pistes": [
+            {
+                "nom": "02C/20C",
+                "longueur_m": 4000,
+                "cap_deg": 23
+            },
+            {
+                "nom": "02L/20R",
+                "longueur_m": 4000,
+                "cap_deg": 23
+            },
+            {
+                "nom": "02R/20L",
+                "longueur_m": 4000,
+                "cap_deg": 23
+            }
+        ]
+    },
+    "AMS": {
+        "rang": 17,
+        "ville": "Amsterdam",
+        "pays": "Pays-Bas",
+        "passagers_2025": 68771592,
+        "lat": 52.31,
+        "lon": 4.76,
+        "altitude_m": -3,
+        "pistes": [
+            {
+                "nom": "18R/36L",
+                "longueur_m": 3800,
+                "cap_deg": 183
+            },
+            {
+                "nom": "09/27",
+                "longueur_m": 3453,
+                "cap_deg": 87
+            },
+            {
+                "nom": "06/24",
+                "longueur_m": 3439,
+                "cap_deg": 58
+            },
+            {
+                "nom": "18L/36R",
+                "longueur_m": 3400,
+                "cap_deg": 183
+            },
+            {
+                "nom": "18C/36C",
+                "longueur_m": 3300,
+                "cap_deg": 183
+            },
+            {
+                "nom": "04/22",
+                "longueur_m": 2020,
+                "cap_deg": 41
+            }
+        ]
+    },
+    "MAD": {
+        "rang": 18,
+        "ville": "Madrid",
+        "pays": "Espagne",
+        "passagers_2025": 68118754,
+        "lat": 40.47,
+        "lon": -3.56,
+        "altitude_m": 610,
+        "pistes": [
+            {
+                "nom": "18R/36L",
+                "longueur_m": 4350,
+                "cap_deg": 180
+            },
+            {
+                "nom": "14R/32L",
+                "longueur_m": 3988,
+                "cap_deg": 142
+            },
+            {
+                "nom": "14L/32R",
+                "longueur_m": 3500,
+                "cap_deg": 142
+            },
+            {
+                "nom": "18L/36R",
+                "longueur_m": 3500,
+                "cap_deg": 180
+            }
+        ]
+    },
+    "SZX": {
+        "rang": 19,
+        "ville": "Shenzhen",
+        "pays": "Chine",
+        "passagers_2025": 66485213,
+        "lat": 22.64,
+        "lon": 113.81,
+        "altitude_m": 4,
+        "pistes": [
+            {
+                "nom": "16L/34R",
+                "longueur_m": 3800,
+                "cap_deg": 153
+            },
+            {
+                "nom": "16R/34L",
+                "longueur_m": 3600,
+                "cap_deg": 153
+            },
+            {
+                "nom": "15/33",
+                "longueur_m": 3400,
+                "cap_deg": 153
+            }
+        ]
+    },
+    "KUL": {
+        "rang": 20,
+        "ville": "Kuala Lumpur",
+        "pays": "Malaisie",
+        "passagers_2025": 63409501,
+        "lat": 2.75,
+        "lon": 101.71,
+        "altitude_m": 21,
+        "pistes": [
+            {
+                "nom": "14L/32R",
+                "longueur_m": 4124,
+                "cap_deg": 147
+            },
+            {
+                "nom": "14R/32L",
+                "longueur_m": 4050,
+                "cap_deg": 147
+            },
+            {
+                "nom": "15/33",
+                "longueur_m": 3960,
+                "cap_deg": 146
+            }
+        ]
+    }
+}

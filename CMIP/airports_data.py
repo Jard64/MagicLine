@@ -1,3 +1,4 @@
+import json
 """
 Les 20 aéroports les plus fréquentés du monde en 2025 (passagers),
 d'après le classement définitif d'ACI World publié en juillet 2026.
@@ -199,3 +200,6 @@ PISTES = {
 
 for _code, _pistes in PISTES.items():
     AIRPORTS[_code]['pistes'] = _pistes
+    
+with open("Aeroport/airports_data.json", "w", encoding="utf-8") as f:
+    json.dump(AIRPORTS, f, indent=4, ensure_ascii=False)
