@@ -292,9 +292,9 @@ def take_off_lift_coefficient(ac: Aircraft, K_vs1g=K_VS1G_MIN):
     return ac.C_L_max / K_vs1g ** 2
 
 
-def stall_speed(ac: Aircraft, mass, rho):
-    """V_S1g = sqrt(2W / (ρ S C_L,max)) - (5.11)."""
-    return math.sqrt(2 * mass * G0 / (rho * ac.S * ac.C_L_max))
+# def stall_speed(ac: Aircraft, mass, rho):
+#     """V_S1g = sqrt(2W / (ρ S C_L,max)) - (5.11)."""
+#     return math.sqrt(2 * mass * G0 / (rho * ac.S * ac.C_L_max))
 
 
 def lift_off_speed(ac: Aircraft, mass, rho, C_L_TO):
@@ -433,10 +433,10 @@ def fit_magic_line(F_TOL_values, TOFL_values):
     return alpha, beta, r2, sigma
 
 
-def C_L_max_from_V2(mass, V2, S, rho=RHO_0):
-    """C_L,max reconstruit depuis V2 = 1.13 V_stall - (5.18)."""
-    V_stall = V2 / K_VS1G_MIN
-    return 2 * mass * G0 / (rho * V_stall ** 2 * S)
+# def C_L_max_from_V2(mass, V2, S, rho=RHO_0):
+#     """C_L,max reconstruit depuis V2 = 1.13 V_stall - (5.18)."""
+#     V_stall = V2 / K_VS1G_MIN
+#     return 2 * mass * G0 / (rho * V_stall ** 2 * S)
 
 
 # ###############################################################################
@@ -723,18 +723,19 @@ def inoperable_days_piste(T_max_celsius, h, piste: Piste,
     runway_length=piste.longueur_m
     with warnings.catch_warnings():
         warnings.simplefilter("ignore") # non-convergence = infeasible day, already counted
-        for T, uu, vv in T_max_celsius:
+        for T in T_max_celsius:
             # hw, _ = wind_components(uu, vv, runway_heading)
             r = take_off_performance(mass, T, h, ac, **kwargs)
             count += is_inoperable(r, runway_length)
     return count
 
-def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=7500):
+def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=7500,**kwargs):
     pistes = ae.pistes
     s = 0
     h = ae.altitude_m
     for piste in pistes:
-        s += inoperable_days_piste(T_max_celsius,)
+        s += inoperable_days_piste(T_max_celsius,h,piste,mass,ac,**kwargs)/len(pistes)
+    return s
 
 def is_operational_failure(inoperable_days_per_year):
     """Défaillance opérationnelle : 365 jours inopérables / an (7.1.2)."""
@@ -818,45 +819,45 @@ A6/A7: pertinent ?
 ##############################################################################
 
 
-if __name__ == "__main__":
-    print("=== B737-800, TOFL (m) vs masse et écart ISA, niveau de la mer, vent nul ===")
-    temps_isa = [0, 15, 25, 35]
-    print("masse (t) | " + " | ".join(f"ISA+{d:<2d}" for d in temps_isa))
-    for mass in range(66000, 80000, 2000):
-        row = []
-        for d in temps_isa:
-            r = take_off_performance(mass, 15 + d)
-            row.append(f"{r.TOFL:6.0f}" if r.feasible else "  inf ")
-        print(f"   {mass / 1000:4.0f}   | " + " | ".join(row))
+# if __name__ == "__main__":
+#     print("=== B737-800, TOFL (m) vs masse et écart ISA, niveau de la mer, vent nul ===")
+#     temps_isa = [0, 15, 25, 35]
+#     print("masse (t) | " + " | ".join(f"ISA+{d:<2d}" for d in temps_isa))
+#     for mass in range(66000, 80000, 2000):
+#         row = []
+#         for d in temps_isa:
+#             r = take_off_performance(mass, 15 + d)
+#             row.append(f"{r.TOFL:6.0f}" if r.feasible else "  inf ")
+#         print(f"   {mass / 1000:4.0f}   | " + " | ".join(row))
 
-    print("\n=== Détail à 75 t, Delhi (237 m), 45 °C ===")
-    r = take_off_performance(75000, 45.0, h=237)
-    for k, v in r.__dict__.items():
-        print(f"  {k:12s} = {v:.4g}" if isinstance(v, float) else f"  {k:12s} = {v}")
-    print(f"  dTOFL/dT    = {dTOFL_dT(B738, r.F_TOL, 45 + KELVIN, r.delta_T_isa, r.F_to):.1f} m/°C")
-    print(f"  T_lim       = {thermal_threshold(237):.1f} °C")
-    print(f"  flex        = {flex_capability(75000, 45.0, 237, 5.0, 4430):.1f} % de réduction")
+#     print("\n=== Détail à 75 t, Delhi (237 m), 45 °C ===")
+#     r = take_off_performance(75000, 45.0, h=237)
+#     for k, v in r.__dict__.items():
+#         print(f"  {k:12s} = {v:.4g}" if isinstance(v, float) else f"  {k:12s} = {v}")
+#     print(f"  dTOFL/dT    = {dTOFL_dT(B738, r.F_TOL, 45 + KELVIN, r.delta_T_isa, r.F_to):.1f} m/°C")
+#     print(f"  T_lim       = {thermal_threshold(237):.1f} °C")
+#     print(f"  flex        = {flex_capability(75000, 45.0, 237, 5.0, 4430):.1f} % de réduction")
 
-    print("\n=== Volets 1 / 5 / 15 à 75 t, ISA+25 ===")
-    for ac in (B738_FLAPS_1, B738_FLAPS_5, B738_FLAPS_15):
-        for h in (0, 1000, 2000):
-            r = take_off_performance(75000, temperature_isa(h) - KELVIN + 25, h, ac=ac)
-            print(f"  {ac.name:18s} h={h:4d} m : TOFL={r.TOFL:7.0f} m, K_VS1g={r.K_vs1g:.3f}, "
-                  f"{r.regime}, S2={r.s2_status}")
+#     print("\n=== Volets 1 / 5 / 15 à 75 t, ISA+25 ===")
+#     for ac in (B738_FLAPS_1, B738_FLAPS_5, B738_FLAPS_15):
+#         for h in (0, 1000, 2000):
+#             r = take_off_performance(75000, temperature_isa(h) - KELVIN + 25, h, ac=ac)
+#             print(f"  {ac.name:18s} h={h:4d} m : TOFL={r.TOFL:7.0f} m, K_VS1g={r.K_vs1g:.3f}, "
+#                   f"{r.regime}, S2={r.s2_status}")
 
-    print("\n=== Roulage : solution exacte (5.9) vs accélération constante (5.13) ===")
-    rho = density(0, T0)
-    F = 2 * B738.F_to_base
-    V = lift_off_speed(B738, 75000, rho, take_off_lift_coefficient(B738))
-    C_L_ground = 0.8 # ground-roll attitude C_L (illustrative)
-    print(f"  V_LOF={V:.1f} m/s, exact={ground_roll_exact(B738, 75000, rho, F, C_L_ground, V):.0f} m, "
-          f"approx={ground_roll_constant_accel(B738, 75000, rho, F, C_L_ground, V):.0f} m")
+#     print("\n=== Roulage : solution exacte (5.9) vs accélération constante (5.13) ===")
+#     rho = density(0, T0)
+#     F = 2 * B738.F_to_base
+#     V = lift_off_speed(B738, 75000, rho, take_off_lift_coefficient(B738))
+#     C_L_ground = 0.8 # ground-roll attitude C_L (illustrative)
+#     print(f"  V_LOF={V:.1f} m/s, exact={ground_roll_exact(B738, 75000, rho, F, C_L_ground, V):.0f} m, "
+#           f"approx={ground_roll_constant_accel(B738, 75000, rho, F, C_L_ground, V):.0f} m")
 
-    print("\n=== CDF-t sur données synthétiques ===")
-    rng = np.random.default_rng(0)
-    obs = rng.normal(30, 5, 5000)
-    mod_h = rng.normal(32, 7, 5000)
-    mod_f = rng.normal(35, 7, 5000)
-    corr = cdft(obs, mod_h, mod_f)
-    print(f"  obs={obs.mean():.2f}, mod_hist={mod_h.mean():.2f}, mod_fut={mod_f.mean():.2f}"
-          f" -> corrigé={corr.mean():.2f} (attendu ≈ 33, σ ≈ 5 : {corr.std():.2f})")
+#     print("\n=== CDF-t sur données synthétiques ===")
+#     rng = np.random.default_rng(0)
+#     obs = rng.normal(30, 5, 5000)
+#     mod_h = rng.normal(32, 7, 5000)
+#     mod_f = rng.normal(35, 7, 5000)
+#     corr = cdft(obs, mod_h, mod_f)
+#     print(f"  obs={obs.mean():.2f}, mod_hist={mod_h.mean():.2f}, mod_fut={mod_f.mean():.2f}"
+#           f" -> corrigé={corr.mean():.2f} (attendu ≈ 33, σ ≈ 5 : {corr.std():.2f})")
