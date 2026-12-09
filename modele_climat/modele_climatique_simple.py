@@ -82,14 +82,6 @@ TOL_AEO_FACTOR = 1.15 # safety factor on all-engines take-off length (5.4)
 GAMMA_S2_MIN = {2: 0.024, 3: 0.027, 4: 0.030} # min 2nd segment gradient by engine count (5.3.4)
 
 """ Corrélation Magic Line (5.19) et calibrations """
-########################################################
-# Différents coefficients pour chaque Type d'avion #####
-# Soit à recalculer ####################################
-# Soit utiliser les TWIN, QUAD pour 2 ou 4 moteurs #####
-# Soit utiliser UNIFIED ################################
-# Voir 5.4.2.2 #########################################
-# A recalculer avec fit_magic_line() ###################
-########################################################
 
 MAGIC_LINE_UNIFIED = (29.41, -10.50) # (alpha, beta) 29 aircraft, R²=0.77, σ=185 m
 MAGIC_LINE_TWIN = (32.44, -347.40) # twin-engine fit
@@ -215,15 +207,18 @@ class Aeroport:
             altitude_m=data["altitude_m"],
             pistes=[Piste(**p) for p in data.get("pistes", [])],
         )
+    
+    def longest_runway(self) -> Piste:
+        try:
+            piste_max = max(self.pistes, key=lambda piste: piste.tora_m) 
+        except TypeError:
+            piste_max = max(self.pistes, key=lambda piste: piste.longueur_m) 
+        return piste_max
+
 
 
 
 B738 = Aircraft()
-# Variantes de volets (7.1.3.2) - seuls C_L_max et C_D0 sont donnés dans la thèse
-B738_FLAPS_1 = replace(B738, name="B737-800 flaps 1", C_L_max=2.125, C_D0=0.073)
-B738_FLAPS_5 = B738
-B738_FLAPS_15 = replace(B738, name="B737-800 flaps 15", C_L_max=2.875, C_D0=0.092)
-
 
 ###############################################################################
 ################## PARTIE B2 - Atmosphère ISA (5.5.2) #########################
@@ -239,16 +234,13 @@ def temperature_isa(h):
     _check_altitude(h)
     return T0 - L * h
 
-
 def temperature_actual(h, delta_T_isa):
     """Température réelle en K : T = T_ISA(h) + ΔT_ISA."""
     return temperature_isa(h) + delta_T_isa
 
-
 def delta_isa(h, T_celsius):
     """Écart ISA (°C) d'une température mesurée T (°C) à l'altitude h."""
     return T_celsius + KELVIN - temperature_isa(h)
-
 
 def pressure(h):
     """Pression en Pa, équilibre hydrostatique à gradient constant - (5.26).
@@ -257,7 +249,6 @@ def pressure(h):
     """
     _check_altitude(h)
     return P0 * (1 - L * h / T0) ** (G0 / (R * L))
-
 
 def density(h, T_kelvin, humidity_correction=True):
     """Masse volumique de l'air en kg/m³ - (5.27).
@@ -516,9 +507,10 @@ def is_inoperable(result: TakeOffResult, runway_length):
 
 
 def inoperable_days_piste(T_max_celsius, h, piste: Piste,
-                    mass=75000, ac: Aircraft = B738, **kwargs):
+                    reduction_mass_vs_max, ac: Aircraft = B738, **kwargs):
     """Compte les jours inopérables d'une piste sur une série journalière."""
     count = 0
+    max_take_off = ac.MTOW
     if piste.tora_m:
         runway_length=piste.tora_m
     else:
@@ -526,23 +518,42 @@ def inoperable_days_piste(T_max_celsius, h, piste: Piste,
     with warnings.catch_warnings():
         warnings.simplefilter("ignore") # non-convergence = infeasible day, already counted
         for T in T_max_celsius:
-            # hw, _ = wind_components(uu, vv, runway_heading)
-            r = take_off_performance(mass, T, h, ac, **kwargs)
+            r = take_off_performance(max_take_off-reduction_mass_vs_max, T, h, ac, **kwargs)
             count += is_inoperable(r, runway_length)
     return count
 
-def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,mass=75000,**kwargs):
+def inoperable_days(T_max_celsius,ae:Aeroport,ac:Aircraft,reduction_mass_vs_max,**kwargs):
     pistes = ae.pistes
     s = 0
     h = ae.altitude_m
-    try:
-        piste_max = max(pistes, key=lambda piste: piste.tora_m) 
-    except TypeError:
-        piste_max = max(pistes, key=lambda piste: piste.longueur_m) 
-    s = inoperable_days_piste(T_max_celsius,h,piste_max,mass,ac,**kwargs)
+    piste_max = ae.longest_runway()
+    s = inoperable_days_piste(T_max_celsius,h,piste_max,reduction_mass_vs_max,ac,**kwargs)
     return s
 
-def flex_capability(mass, T_celsius, h, headwind, runway_length, ac: Aircraft = B738,
+
+
+def inoperable_days_annuels(
+    df_journalier, ae: Aeroport, ac: Aircraft, reduction_mass_vs_max, **kwargs
+):
+    """Renvoie {année: nombre de jours inopérables} pour une série journalière."""
+    donnees = df_journalier.dropna(subset=["annee", "tasmax_C"])
+
+    return {
+        int(annee): inoperable_days(
+            groupe["tasmax_C"].to_numpy(),
+            ae,
+            ac,
+            reduction_mass_vs_max,
+            **kwargs,
+        )
+        for annee, groupe in donnees.groupby("annee", sort=True)
+    }
+
+###############################################################################
+######################### PARTIE C - Flex Loss (chap. 7) ######################
+###############################################################################
+
+def flex_capability(mass, T_celsius, ae: Aeroport, ac: Aircraft = B738,
                     max_reduction=FLEX_MAX_REDUCTION, step=0.005, **kwargs):
     """Réduction de poussée flex maximale (%) admissible ce jour-là (7.2.4).
 
@@ -551,6 +562,8 @@ def flex_capability(mass, T_celsius, h, headwind, runway_length, ac: Aircraft = 
     Retourne 0 si le flex n'est pas possible (jour de "flex loss").
     """
     best = 0.0
+    h = ae.altitude_m
+    runway_length = ae.longest_runway().longueur_m
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         for r in np.arange(step, max_reduction + 1e-9, step):
@@ -560,6 +573,32 @@ def flex_capability(mass, T_celsius, h, headwind, runway_length, ac: Aircraft = 
             best = r
     return 100 * best
 
+def flex_capability_mean(mass, df_journalier, ae: Aeroport, ac: Aircraft = B738,
+                    max_reduction=FLEX_MAX_REDUCTION, step=0.005, **kwargs):
+        T_celsius = df_journalier["tasmax_C"]
+        flex_evolution = np.array([flex_capability(mass,T,ae,ac,max_reduction,step,**kwargs) for T in T_celsius] )
+        flex_mean = np.mean(flex_evolution)
+        return flex_mean
+
+
+def flex_capability_mean_annuel(
+    mass,df_journalier, ae: Aeroport, ac: Aircraft, max_reduction=FLEX_MAX_REDUCTION, step=0.005, **kwargs
+):
+    """Renvoie {année: mean flex} pour une série journalière."""
+    donnees = df_journalier.dropna(subset=["annee", "tasmax_C"])
+
+    return {
+        int(annee): flex_capability_mean(
+            mass,
+            groupe,
+            ae,
+            ac,
+            max_reduction=FLEX_MAX_REDUCTION,
+            step=0.005,
+            **kwargs,
+        )
+        for annee, groupe in donnees.groupby("annee", sort=True)
+    }
 
 def flex_metrics(capabilities_percent):
     """Métriques flex (7.2.4.2) sur une série journalière de capacités (%).
@@ -589,7 +628,46 @@ def flex_impact_scores(baseline, future, days_per_year=365):
             "economic": days_lost + 0.5 * capability_loss}
 
 
-"""
-Relire partie: 
-A6/A7: pertinent ?
-"""
+def reduction_biais(df, aeroport, avion,seuil_jour_inop=5,annee_ref=2026,reduction_max=0.2):
+    """Trouve la plus petite réduction (à 1 % près) donnant moins de n jours d'inopérabilité en 2026."""
+    temperatures_2026 = {}
+    for modele in df.dropna().nunique():
+        donnees_modele = df
+        
+        donnees_2026 = donnees_modele[donnees_modele["annee"] == annee_ref]
+        if donnees_2026.empty or donnees_2026["tasmax_C"].notna().sum() == 0:
+            raise ValueError(f"Aucune donnée pour {modele} en {annee_ref}.")
+        temperatures_2026[modele] = donnees_2026
+
+    if not temperatures_2026:
+        raise ValueError(
+            f"Aucune donnée climatique pour {aeroport.code}."
+        )
+
+    def tous_sous_le_seuil(reduction_kg):
+        return all(
+            inoperable_days_annuels(donnees, aeroport, avion, reduction_kg)
+            [annee_ref] < seuil_jour_inop
+            for donnees in temperatures_2026.values()
+        )
+
+    if tous_sous_le_seuil(0):
+        return 0.0
+
+    borne_haute = reduction_max * avion.MTOW
+    if not tous_sous_le_seuil(borne_haute):
+        raise ValueError(
+            f"Impossible de passer sous {seuil_jour_inop} jours en "
+            f"{annee_ref} avec une réduction de masse maximale de "
+            f"{reduction_max:.0%} pour {avion.name} à {aeroport.code}."
+        )
+
+    borne_basse = 0.0
+    precision_kg = 0.01 * avion.MTOW
+    while borne_haute - borne_basse > precision_kg:
+        milieu = (borne_basse + borne_haute) / 2
+        if tous_sous_le_seuil(milieu):
+            borne_haute = milieu
+        else:
+            borne_basse = milieu
+    return borne_haute
