@@ -11,14 +11,14 @@ Grandeurs extraites :
     - ps      : pression au sol à l'altitude de l'aéroport, reconstituée à partir de psl (hPa)
     - rho     : masse volumique de l'air en surface aux heures chaudes (kg/m³)
     - rsds    : rayonnement solaire incident en surface (W/m²)
-    - sfcWind : vitesse du vent près de la surface à 10 m (m/s)
+    - sfcWind : vitesse du vent à 10 m, calculée depuis uas et vas (m/s)
 
-Les variables tasmax, psl, huss, rsds et sfcWind sont téléchargées. Elles existent
+Les variables tasmax, psl, huss, rsds, uas et vas sont téléchargées. Elles existent
 dans la table Amon (mensuelle) comme dans la table day (journalière), donc le script
 fonctionne avec l'une ou l'autre (paramètre TABLE).
 
 Pression au sol : on refait en sens inverse la réduction au niveau de la mer,
-avec l'altitude réelle de l'aéroport (airports_data.py) :
+avec l'altitude réelle de l'aéroport (airports_data.json) :
     ps = psl * exp(-g * h / (Rd * Tm))
 où h est l'altitude de l'aéroport et Tm la température virtuelle moyenne de la
 couche d'air entre le niveau de la mer et l'aéroport, estimée à partir de
@@ -29,6 +29,9 @@ Masse volumique : loi des gaz parfaits pour l'air humide,
 Si huss n'est pas disponible, le calcul se fait pour de l'air sec (écart de
 l'ordre de 1 %).
 
+Vitesse du vent en surface : norme des composantes horizontales à 10 m,
+    sfcWind = sqrt(uas² + vas²)
+
 Installation :
     pip install xarray zarr gcsfs dask pandas matplotlib
 
@@ -37,6 +40,7 @@ Sorties :
     - un graphique par aéroport avec l'évolution des grandeurs
 """
 
+import json
 import os
 import sys
 from datetime import date
@@ -46,33 +50,39 @@ import pandas as pd
 import xarray as xr
 from matplotlib import pyplot as plt
 
-from airports_data import AIRPORTS
-
 # ---------------------------------------------------------------------------
 # Paramètres
 # ---------------------------------------------------------------------------
 MODEL = 'CNRM-CM6-1'
 MEMBER = 'r1i1p1f2'
-SCENARIOS = ['ssp245', 'ssp585']   # scénario intermédiaire et scénario fort
+SCENARIOS = ['ssp245'] #, 'ssp585']   # scénario intermédiaire et scénario fort
 
 # 'Amon' = valeurs mensuelles (tasmax = moyenne des maxima journaliers du mois)
 # 'day'  = valeurs journalières : environ 30 fois plus de données à télécharger
 TABLE = 'day'
 
-# Codes des aéroports à traiter (voir airports_data.py).
-# Pour les 20 aéroports : AEROPORTS = list(AIRPORTS)
-AEROPORTS = ['CDG', 'LHR', 'AMS', 'MAD', 'DXB']
+FICHIER_AEROPORTS = os.path.join('.', 'Aeroport', 'airports_data.json')
+
+try:
+    with open(FICHIER_AEROPORTS, 'r', encoding='utf-8') as f:
+        AIRPORTS = json.load(f)
+except FileNotFoundError:
+    raise SystemExit(f'Fichier introuvable : {FICHIER_AEROPORTS}')
+
+# Codes des aéroports à traiter (voir airports_data.json).
+# Pour tous les aéroports du fichier : AEROPORTS = list(AIRPORTS)
+AEROPORTS = ['CDG'] #, 'LHR', 'AMS', 'MAD', 'DXB']
 
 START, END = str(date.today().year), '2100'
 AFFICHER = False   # True pour ouvrir chaque graphique à l'écran en plus de l'enregistrer
 
-DOSSIER_CSV = 'Donnees CMIP/CSV'
-DOSSIER_GRAPHES = 'Donnees CMIP/Graphes'
+DOSSIER_CSV = 'CMIP/CSV/Pavement'
+DOSSIER_GRAPHES = 'CMIP/Graphes'
 
 # Variables à télécharger : tasmax et psl sont tracées, huss sert au calcul
-# de la température virtuelle (pression au sol et masse volumique), rsds et
-# sfcWind servent au calcul de la température de surface de piste (Barber).
-VARIABLES = ['tasmax', 'psl', 'huss', 'rsds', 'sfcWind']
+# de la température virtuelle, rsds ainsi que uas et vas (vent à 10 m est/nord)
+# servent au calcul de la température de surface de piste (Barber).
+VARIABLES = ['uas', 'vas'] #'tasmax', 'psl', 'huss', 'rsds', 'uas', 'vas']
 
 RD = 287.05       # constante spécifique de l'air sec, J kg-1 K-1
 G = 9.80665       # accélération de la pesanteur, m s-2
@@ -174,8 +184,11 @@ def extract_scenario(catalog, scenario):
 
     if 'rsds' in df:
         out['rsds_Wm2'] = df['rsds']
-    if 'sfcWind' in df:
-        out['sfcWind_ms'] = df['sfcWind']
+
+    if {'uas', 'vas'} <= set(df):
+        out['sfcWind_ms'] = np.hypot(df['uas'], df['vas'])
+    else:
+        print('  uas ou vas absente : vitesse du vent à 10 m non calculée.')
 
     out.insert(0, 'scenario', scenario)
     return out.reset_index()
@@ -245,10 +258,10 @@ def resume(resultats):
 def main():
     inconnus = [c for c in AEROPORTS if c not in AIRPORTS]
     if inconnus:
-        raise SystemExit(f'Codes absents de airports_data.py : {", ".join(inconnus)}')
+        raise SystemExit(f'Codes absents de {FICHIER_AEROPORTS} : {", ".join(inconnus)}')
     sans_altitude = [c for c in AEROPORTS if 'altitude_m' not in AIRPORTS[c]]
     if sans_altitude:
-        raise SystemExit(f'Altitude manquante dans airports_data.py : {", ".join(sans_altitude)}')
+        raise SystemExit(f'Altitude manquante dans {FICHIER_AEROPORTS} : {", ".join(sans_altitude)}')
 
     os.makedirs(DOSSIER_CSV, exist_ok=True)
     os.makedirs(DOSSIER_GRAPHES, exist_ok=True)
@@ -275,6 +288,10 @@ def main():
     print(f'\nDonnées enregistrées dans {chemin_csv} ({len(resultats)} lignes)')
 
     resume(resultats)
+
+    print('\nGraphiques : ignorés')
+    # for code in AEROPORTS:
+    #     trace(resultats, code)
 
 
 if __name__ == '__main__':
