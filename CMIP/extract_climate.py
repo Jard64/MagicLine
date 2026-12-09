@@ -6,13 +6,15 @@ D'après le tutoriel "Importation of data from the Google Cloud CMIP6 Public Dat
 Les données sont lues directement dans le cloud de Google (accès anonyme).
 
 Grandeurs extraites :
-    - tasmax : température maximale près de la surface (°C)
-    - psl    : pression ramenée au niveau de la mer (hPa)
-    - ps     : pression au sol à l'altitude de l'aéroport, reconstituée à partir de psl (hPa)
-    - rho    : masse volumique de l'air en surface aux heures chaudes (kg/m³)
+    - tasmax  : température maximale près de la surface (°C)
+    - psl     : pression ramenée au niveau de la mer (hPa)
+    - ps      : pression au sol à l'altitude de l'aéroport, reconstituée à partir de psl (hPa)
+    - rho     : masse volumique de l'air en surface aux heures chaudes (kg/m³)
+    - rsds    : rayonnement solaire incident en surface (W/m²)
+    - sfcWind : vitesse du vent près de la surface à 10 m (m/s)
 
-Seules tasmax, psl et huss sont téléchargées. Ces trois variables existent dans
-la table Amon (mensuelle) comme dans la table day (journalière), donc le script
+Les variables tasmax, psl, huss, rsds et sfcWind sont téléchargées. Elles existent
+dans la table Amon (mensuelle) comme dans la table day (journalière), donc le script
 fonctionne avec l'une ou l'autre (paramètre TABLE).
 
 Pression au sol : on refait en sens inverse la réduction au niveau de la mer,
@@ -32,7 +34,7 @@ Installation :
 
 Sorties :
     - un fichier CSV avec les valeurs par aéroport et par scénario
-    - un graphique par aéroport avec l'évolution des trois grandeurs
+    - un graphique par aéroport avec l'évolution des grandeurs
 """
 
 import os
@@ -68,8 +70,9 @@ DOSSIER_CSV = 'Donnees CMIP/CSV'
 DOSSIER_GRAPHES = 'Donnees CMIP/Graphes'
 
 # Variables à télécharger : tasmax et psl sont tracées, huss sert au calcul
-# de la température virtuelle (pression au sol et masse volumique).
-VARIABLES = ['tasmax', 'psl', 'huss']
+# de la température virtuelle (pression au sol et masse volumique), rsds et
+# sfcWind servent au calcul de la température de surface de piste (Barber).
+VARIABLES = ['tasmax', 'psl', 'huss', 'rsds', 'sfcWind']
 
 RD = 287.05       # constante spécifique de l'air sec, J kg-1 K-1
 G = 9.80665       # accélération de la pesanteur, m s-2
@@ -89,6 +92,8 @@ GRANDEURS = [
     ('tasmax_C', 'Température maximale près de la surface', '°C'),
     ('psl_hPa', 'Pression au niveau de la mer', 'hPa'),
     ('rho_kgm3', "Masse volumique de l'air en surface (heures chaudes)", 'kg/m³'),
+    ('rsds_Wm2', 'Rayonnement solaire incident en surface', 'W/m²'),
+    ('sfcWind_ms', 'Vitesse du vent à 10 m', 'm/s'),
 ]
 
 
@@ -166,6 +171,11 @@ def extract_scenario(catalog, scenario):
         out['rho_kgm3'] = ps / (RD * tv)
     else:
         print('  psl ou tasmax absente : pression au sol et masse volumique non calculées.')
+
+    if 'rsds' in df:
+        out['rsds_Wm2'] = df['rsds']
+    if 'sfcWind' in df:
+        out['sfcWind_ms'] = df['sfcWind']
 
     out.insert(0, 'scenario', scenario)
     return out.reset_index()
@@ -265,10 +275,6 @@ def main():
     print(f'\nDonnées enregistrées dans {chemin_csv} ({len(resultats)} lignes)')
 
     resume(resultats)
-
-    print('\nGraphiques :')
-    for code in AEROPORTS:
-        trace(resultats, code)
 
 
 if __name__ == '__main__':
